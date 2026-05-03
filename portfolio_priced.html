@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manvith Vavilala — Content Writer, Copywriter & UI/UX Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f0e8;
+  --bg2:#ede8dc;
+  --ink:#0d0c0a;
+  --ink2:#2a2820;
+  --muted:#6b6558;
+  --line:#0d0c0a;
+  --lime:#b8f000;
+  --lime2:#d4ff00;
+  --red:#e63000;
+  --sans:'IBM Plex Mono',monospace;
+  --serif:'Newsreader','DM Serif Display',Georgia,serif;
+  --display:'Bebas Neue',sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ── CURSOR ── */
+#cur{width:12px;height:12px;background:var(--lime);position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply;transition:width .15s,height .15s}
+#cur.big{width:48px;height:48px}
+body{cursor:none}
+
+/* ── GRID LINES BACKGROUND ── */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:repeating-linear-gradient(0deg,rgba(13,12,10,.04) 0,rgba(13,12,10,.04) 1px,transparent 1px,transparent 60px),
+    repeating-linear-gradient(90deg,rgba(13,12,10,.04) 0,rgba(13,12,10,.04) 1px,transparent 1px,transparent 60px);
+  pointer-events:none;z-index:0;
+}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:500;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:48px;
+  border-bottom:3px solid var(--lime);
+}
+.nav-logo{
+  font-family:var(--display);font-size:22px;letter-spacing:.08em;
+  color:var(--lime);text-decoration:none;
+}
+.nav-r{display:flex;gap:0;align-items:center}
+.nav-link{
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(245,240,232,.5);text-decoration:none;
+  padding:0 20px;height:48px;display:flex;align-items:center;
+  border-left:1px solid rgba(245,240,232,.08);
+  transition:color .15s,background .15s;
+}
+.nav-link:hover{color:var(--lime);background:rgba(184,240,0,.07)}
+.nav-cta{
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+  background:var(--lime);color:var(--ink);
+  padding:0 24px;height:48px;display:flex;align-items:center;
+  text-decoration:none;transition:background .15s;
+  border-left:1px solid rgba(245,240,232,.1);
+}
+.nav-cta:hover{background:var(--lime2)}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  border-bottom:3px solid var(--line);
+  overflow:hidden;
+}
+.hero-ticker{
+  background:var(--lime);
+  border-bottom:2px solid var(--line);
+  padding:8px 0;overflow:hidden;
+}
+.ticker-inner{
+  display:inline-flex;gap:0;
+  animation:ticker 18s linear infinite;
+  white-space:nowrap;
+}
+.ticker-item{
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:500;color:var(--ink);
+  padding:0 28px;border-right:2px solid var(--ink);
+  flex-shrink:0;
+}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.hero-main{
+  display:grid;grid-template-columns:1fr 380px;
+  border-bottom:2px solid var(--line);
+}
+.hero-left{
+  padding:60px 3rem 60px;
+  border-right:2px solid var(--line);
+}
+.hero-issue{
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+}
+.hero-issue::before{content:'Vol. I — No. 1';color:var(--red);font-weight:500}
+.hero-h1{
+  font-family:var(--display);
+  font-size:clamp(80px,10vw,130px);
+  line-height:.92;letter-spacing:.01em;
+  color:var(--ink);margin-bottom:0;
+  opacity:0;animation:fade-in .6s .1s forwards;
+}
+.hero-h1 .accent{color:var(--red);display:block}
+.hero-h1 .under{
+  display:block;
+  -webkit-text-stroke:2px var(--ink);
+  color:transparent;
+}
+.hero-sub{
+  font-family:var(--serif);font-size:18px;font-style:italic;font-weight:300;
+  color:var(--ink2);margin-top:28px;line-height:1.6;max-width:420px;
+  opacity:0;animation:fade-in .6s .3s forwards;
+}
+.hero-actions{
+  display:flex;gap:0;margin-top:36px;
+  opacity:0;animation:fade-in .6s .5s forwards;
+}
+.btn-blk{
+  display:flex;align-items:center;gap:10px;
+  background:var(--ink);color:var(--bg);
+  padding:14px 28px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;border:2px solid var(--ink);
+  transition:all .15s;font-weight:500;
+}
+.btn-blk:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.btn-out{
+  display:flex;align-items:center;gap:10px;
+  background:transparent;color:var(--ink);
+  padding:14px 28px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;border:2px solid var(--ink);margin-left:-2px;
+  transition:all .15s;
+}
+.btn-out:hover{background:var(--ink);color:var(--bg)}
+
+.hero-right{
+  display:flex;flex-direction:column;
+}
+.hero-stat-box{
+  flex:1;padding:32px 28px;
+  border-bottom:2px solid var(--line);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hero-stat-box:last-child{border-bottom:none}
+.stat-n2{
+  font-family:var(--display);font-size:64px;line-height:1;
+  color:var(--ink);
+}
+.stat-l2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+.hero-bottom{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:2px solid var(--line);
+}
+.hb-cell{
+  padding:20px 28px;
+  border-right:2px solid var(--line);
+}
+.hb-cell:last-child{border-right:none}
+.hb-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.hb-val{font-size:13px;color:var(--ink);font-weight:500}
+
+/* ── SECTION HEADERS ── */
+.s-head{
+  display:flex;align-items:center;gap:0;
+  border-bottom:2px solid var(--line);
+  border-top:2px solid var(--line);
+  margin-bottom:0;
+}
+.s-num{
+  font-family:var(--display);font-size:60px;line-height:1;
+  color:var(--lime);background:var(--ink);
+  padding:12px 24px;
+  border-right:2px solid var(--line);
+  min-width:100px;text-align:center;
+}
+.s-title-wrap{padding:16px 32px;flex:1}
+.s-title{
+  font-family:var(--display);font-size:clamp(32px,5vw,56px);
+  letter-spacing:.02em;line-height:1;
+  color:var(--ink);
+}
+.s-sub{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* ── SERVICES ── */
+.srv-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-left:2px solid var(--line);
+}
+.srv2{
+  padding:36px 28px;
+  border-right:2px solid var(--line);
+  border-bottom:2px solid var(--line);
+  position:relative;overflow:hidden;
+  transition:background .2s;
+}
+.srv2:hover{background:var(--ink)}
+.srv2:hover .srv2-name{color:var(--lime)}
+.srv2:hover .srv2-desc{color:rgba(245,240,232,.6)}
+.srv2:hover .srv2-num{color:rgba(245,240,232,.06)}
+.srv2:hover .srv2-tag{border-color:rgba(245,240,232,.2);color:rgba(245,240,232,.4)}
+.srv2-num{
+  font-family:var(--display);font-size:80px;line-height:1;
+  color:rgba(13,12,10,.06);margin-bottom:12px;
+  transition:color .2s;
+}
+.srv2-name{
+  font-size:15px;font-weight:500;color:var(--ink);
+  letter-spacing:.03em;margin-bottom:10px;
+  transition:color .2s;
+}
+.srv2-desc{font-size:12px;color:var(--muted);line-height:1.7;transition:color .2s}
+.srv2-tag{
+  display:inline-block;margin-top:16px;
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--line);padding:4px 10px;color:var(--muted);
+  transition:all .2s;
+}
+
+/* ── SAMPLES ── */
+.samples2{border-top:2px solid var(--line)}
+.samp2{
+  border-bottom:2px solid var(--line);
+  position:relative;
+}
+.samp2-head{
+  display:grid;grid-template-columns:80px 1fr 80px;
+  align-items:stretch;
+  cursor:none;
+}
+.samp2-head:hover .samp2-mid{background:var(--bg2)}
+.samp2-idx{
+  font-family:var(--display);font-size:40px;
+  color:var(--bg);background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  border-right:2px solid var(--line);
+  transition:background .2s;
+  line-height:1;
+  padding:20px 0;
+}
+.samp2:hover .samp2-idx{background:var(--red)}
+.samp2.open .samp2-idx{background:var(--lime);color:var(--ink)}
+.samp2-mid{
+  padding:24px 32px;
+  border-right:2px solid var(--line);
+  transition:background .15s;
+}
+.samp2-type{
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--red);font-weight:500;margin-bottom:8px;
+}
+.samp2-title{
+  font-family:var(--serif);font-size:20px;font-weight:400;
+  color:var(--ink);line-height:1.3;
+}
+.samp2-prev{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
+.samp2-toggle{
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-size:32px;color:var(--ink);
+  transition:transform .25s;
+}
+.samp2.open .samp2-toggle{transform:rotate(45deg);color:var(--red)}
+.samp2-body{
+  display:none;
+  padding:32px 32px 32px calc(80px + 32px);
+  border-top:2px solid var(--line);
+  background:var(--bg2);
+}
+.samp2.open .samp2-body{display:block}
+.samp2-text{
+  font-family:var(--serif);font-size:16px;font-weight:300;
+  color:var(--ink2);line-height:1.9;white-space:pre-wrap;
+  max-width:680px;
+}
+.copy-btn2{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:20px;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--ink);color:var(--lime);
+  padding:10px 20px;border:none;cursor:none;
+  font-family:var(--sans);transition:background .15s;
+}
+.copy-btn2:hover{background:var(--red)}
+
+/* ── SKILLS ── */
+.skills2{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  border-top:2px solid var(--line);
+  border-left:2px solid var(--line);
+}
+.sk-col{border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+.sk-head{
+  background:var(--ink);padding:14px 20px;
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--lime);font-weight:500;
+  border-bottom:2px solid var(--line);
+}
+.sk-items{padding:4px 0}
+.sk-item{
+  padding:10px 20px;font-size:12px;color:var(--ink2);
+  border-bottom:1px solid rgba(13,12,10,.08);
+  display:flex;align-items:center;gap:8px;
+}
+.sk-item::before{content:'—';color:var(--lime);font-size:10px;flex-shrink:0}
+.sk-item:last-child{border-bottom:none}
+
+/* ── CONTACT ── */
+.contact2{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:3px solid var(--line);
+}
+.c-left{
+  padding:72px 3rem;
+  border-right:2px solid var(--line);
+  background:var(--ink);
+}
+.c-title{
+  font-family:var(--display);
+  font-size:clamp(48px,7vw,90px);
+  line-height:.92;letter-spacing:.02em;
+  color:var(--bg);margin-bottom:24px;
+}
+.c-title .hl{color:var(--lime);display:block}
+.c-sub{font-size:13px;color:rgba(245,240,232,.5);line-height:1.8;max-width:340px;margin-bottom:36px}
+.c-avail{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--lime);
+}
+.c-avail::before{content:'';width:8px;height:8px;background:var(--lime);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.c-right{padding:0}
+.c-row{
+  display:flex;align-items:stretch;
+  border-bottom:2px solid var(--line);
+}
+.c-row:last-child{border-bottom:none}
+.c-label{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);
+  padding:20px 24px;border-right:2px solid var(--line);
+  min-width:120px;display:flex;align-items:center;
+  background:var(--bg2);
+}
+.c-val{
+  padding:20px 24px;font-size:14px;color:var(--ink);
+  display:flex;align-items:center;flex:1;
+  text-decoration:none;transition:background .15s;
+}
+.c-val:hover{background:var(--lime);color:var(--ink)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 2rem;
+  border-top:3px solid var(--lime);
+}
+.f-left{font-family:var(--display);font-size:18px;letter-spacing:.06em;color:var(--lime)}
+.f-right{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,240,232,.3)}
+
+/* ── REVEAL ── */
+.reveal2{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.reveal2.in{opacity:1;transform:none}
+
+/* ── ANIMATIONS ── */
+@keyframes fade-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--lime)}
+
+@media(max-width:768px){
+  nav{padding:0 1rem}
+  .nav-link{display:none}
+  .hero-main{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:40px 1.5rem}
+  .hero-h1{font-size:72px}
+  .hero-bottom{grid-template-columns:1fr}
+  .hb-cell{border-right:none;border-bottom:2px solid var(--line)}
+  .hb-cell:last-child{border-bottom:none}
+  .srv-grid{grid-template-columns:1fr}
+  .skills2{grid-template-columns:1fr 1fr}
+  .contact2{grid-template-columns:1fr}
+  .c-left{padding:48px 1.5rem}
+  .samp2-body{padding:24px 20px 24px 20px}
+  footer{flex-direction:column;gap:8px;padding:20px 1rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+
+<nav>
+  <a class="nav-logo" href="#">MV</a>
+  <div class="nav-r">
+    <a class="nav-link" href="#services">Services</a>
+    <a class="nav-link" href="#samples">Portfolio</a>
+    <a class="nav-link" href="#skills">Skills</a>
+    <a class="nav-cta" href="#contact">Hire me →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ticker">
+    <div class="ticker-inner" id="ticker"></div>
+  </div>
+  <div class="hero-main">
+    <div class="hero-left">
+      <div class="hero-issue">Hyderabad, India &nbsp;·&nbsp; Remote Worldwide &nbsp;·&nbsp; Available Now</div>
+      <h1 class="hero-h1">
+        <span>CONTENT.</span>
+        <span class="accent">DESIGN.</span>
+        <span class="under">RESULTS.</span>
+      </h1>
+      <p class="hero-sub">Content writing, blog posts, copywriting, UI/UX design & AI-powered graphics — all done by a human, delivered fast, built for real results.</p>
+      <div class="hero-actions">
+        <a class="btn-blk" href="#contact">Hire me now</a>
+        <a class="btn-out" href="#samples">See my work</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-box">
+        <div class="stat-n2">9+</div>
+        <div class="stat-l2">Services offered</div>
+      </div>
+      <div class="hero-stat-box">
+        <div class="stat-n2">24h</div>
+        <div class="stat-l2">Average turnaround</div>
+      </div>
+      <div class="hero-stat-box">
+        <div class="stat-n2">$8</div>
+        <div class="stat-l2">Starting at $8/piece</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="hb-cell">
+      <div class="hb-label">Speciality</div>
+      <div class="hb-val">Writing · UI/UX · AI Design</div>
+    </div>
+    <div class="hb-cell">
+      <div class="hb-label">Tools</div>
+      <div class="hb-val">ChatGPT · Canva AI · Claude</div>
+    </div>
+    <div class="hb-cell">
+      <div class="hb-label">Payment</div>
+      <div class="hb-val">PayPal · Wise · UPI</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="s-head reveal2">
+    <div class="s-num">01</div>
+    <div class="s-title-wrap">
+      <div class="s-title">SERVICES</div>
+      <div class="s-sub">Content writing, copywriting, UI/UX design & AI-powered work</div>
+    </div>
+  </div>
+  <div class="srv-grid reveal2">
+    <div class="srv2">
+      <div class="srv2-num">01</div>
+      <div class="srv2-name">Content Writing</div>
+      <div class="srv2-desc">Well-researched, engaging articles written for real readers. How-to guides, listicles, industry explainers — content that educates, builds trust, and keeps people coming back.</div>
+      <div class="srv2-tag">$8–$15/article</div>
+    </div>
+    <div class="srv2">
+      <div class="srv2-num">02</div>
+      <div class="srv2-name">Blog Posts</div>
+      <div class="srv2-desc">Long-form SEO articles that rank on Google, educate your audience, and bring in organic traffic month after month.</div>
+      <div class="srv2-tag">$8–$15/post</div>
+    </div>
+    <div class="srv2">
+      <div class="srv2-num">03</div>
+      <div class="srv2-name">Copywriting</div>
+      <div class="srv2-desc">Landing pages, sales pages, and ad copy that convert cold visitors into paying customers. Every word earns its place.</div>
+      <div class="srv2-tag">$10–$15/page</div>
+    </div>
+    <div class="srv2">
+      <div class="srv2-num">04</div>
+      <div class="srv2-name">Email Copy</div>
+      <div class="srv2-desc">Welcome sequences, newsletters, and cold outreach that get opened, read, and replied to.</div>
+      <div class="srv2-tag">$8–$15/email</div>
+    </div>
+    <div class="srv2">
+      <div class="srv2-num">05</div>
+      <div class="srv2-name">Social Media</div>
+      <div class="srv2-desc">Instagram captions, LinkedIn posts, and threads that grow your audience and build your brand voice.</div>
+      <div class="srv2-tag">$8–$15/caption</div>
+    </div>
+    <div class="srv2">
+      <div class="srv2-num">06</div>
+      <div class="srv2-name">Product Copy</div>
+      <div class="srv2-desc">eCommerce listings and product descriptions that highlight benefits and push add-to-cart clicks.</div>
+      <div class="srv2-tag">$8–$15/listing</div>
+    </div>
+    <div class="srv2">
+      <div class="srv2-num">07</div>
+      <div class="srv2-name">AI Thumbnails</div>
+      <div class="srv2-desc">Click-worthy YouTube thumbnails made with AI tools — designed to boost your click-through rate overnight.</div>
+      <div class="srv2-tag">$8–$15/thumbnail</div>
+    </div>
+    <div class="srv2">
+      <div class="srv2-num">08</div>
+      <div class="srv2-name">AI Graphic Design</div>
+      <div class="srv2-desc">Social media graphics, posters, brand visuals, and presentation slides made using AI tools. Professional results at a fraction of traditional design cost.</div>
+      <div class="srv2-tag">$8–$15/design</div>
+    </div>
+    <div class="srv2">
+      <div class="srv2-num">09</div>
+      <div class="srv2-name">UI / UX Design</div>
+      <div class="srv2-desc">Clean, user-friendly interface designs for apps, websites, and dashboards. Wireframes, mockups, and full UI screens built with AI-assisted design tools like Figma and Canva — focused on great user experience.</div>
+      <div class="srv2-tag">$10–$15/screen</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="samples">
+  <div class="s-head reveal2">
+    <div class="s-num">02</div>
+    <div class="s-title-wrap">
+      <div class="s-title">PORTFOLIO</div>
+      <div class="s-sub">Click any piece to read the full sample</div>
+    </div>
+  </div>
+  <div class="samples2 reveal2" id="samples-list"></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="s-head reveal2">
+    <div class="s-num">03</div>
+    <div class="s-title-wrap">
+      <div class="s-title">SKILLS & TOOLS</div>
+      <div class="s-sub">Everything I use to deliver great work</div>
+    </div>
+  </div>
+  <div class="skills2 reveal2">
+    <div class="sk-col">
+      <div class="sk-head">Writing</div>
+      <div class="sk-items">
+        <div class="sk-item">Content writing</div>
+        <div class="sk-item">Blog writing</div>
+        <div class="sk-item">Copywriting</div>
+        <div class="sk-item">SEO content</div>
+        <div class="sk-item">Email marketing</div>
+        <div class="sk-item">Ghostwriting</div>
+      </div>
+    </div>
+    <div class="sk-col">
+      <div class="sk-head">Content Types</div>
+      <div class="sk-items">
+        <div class="sk-item">Landing pages</div>
+        <div class="sk-item">Product descriptions</div>
+        <div class="sk-item">Social captions</div>
+        <div class="sk-item">Ad copy</div>
+        <div class="sk-item">Cold outreach</div>
+        <div class="sk-item">Video scripts</div>
+      </div>
+    </div>
+    <div class="sk-col">
+      <div class="sk-head">UI / UX Design</div>
+      <div class="sk-items">
+        <div class="sk-item">Wireframing</div>
+        <div class="sk-item">UI mockups</div>
+        <div class="sk-item">UX research</div>
+        <div class="sk-item">App screens</div>
+        <div class="sk-item">Dashboard design</div>
+        <div class="sk-item">Figma basics</div>
+      </div>
+    </div>
+    <div class="sk-col">
+      <div class="sk-head">AI Tools</div>
+      <div class="sk-items">
+        <div class="sk-item">ChatGPT</div>
+        <div class="sk-item">Claude AI</div>
+        <div class="sk-item">Canva AI</div>
+        <div class="sk-item">Leonardo AI</div>
+        <div class="sk-item">Midjourney</div>
+        <div class="sk-item">Gamma AI</div>
+      </div>
+    </div>
+    <div class="sk-col">
+      <div class="sk-head">Platforms</div>
+      <div class="sk-items">
+        <div class="sk-item">iWriter</div>
+        <div class="sk-item">Textbroker</div>
+        <div class="sk-item">Contra</div>
+        <div class="sk-item">PeoplePerHour</div>
+        <div class="sk-item">Google Docs</div>
+        <div class="sk-item">Grammarly</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact2" id="contact">
+  <div class="c-left reveal2">
+    <h2 class="c-title">LET'S<br>WORK<br><span class="hl">TOGETHER.</span></h2>
+    <p class="c-sub">I'm available for content writing, blog posts, copywriting, UI/UX design, AI graphic design, and ongoing content work. Fast turnaround. Fair prices. Professional delivery.</p>
+    <div class="c-avail">Currently available</div>
+  </div>
+  <div class="c-right reveal2">
+    <div class="c-row">
+      <div class="c-label">Email</div>
+      <a class="c-val" href="mailto:manvithvavilala@gmail.com">manvithvavilala@gmail.com</a>
+    </div>
+    <div class="c-row">
+      <div class="c-label">WhatsApp</div>
+      <a class="c-val" href="#">+91 78423 17897</a>
+    </div>
+    <div class="c-row">
+      <div class="c-label">LinkedIn</div>
+      <a class="c-val" href="#">linkedin.com/in/manvithvavilala</a>
+    </div>
+    <div class="c-row">
+      <div class="c-label">Location</div>
+      <div class="c-val">Hyderabad, India — Remote</div>
+    </div>
+    <div class="c-row">
+      <div class="c-label">Payments</div>
+      <div class="c-val">Stripe · Wise · UPI</div>
+    </div>
+    <div class="c-row">
+      <div class="c-label">Response</div>
+      <div class="c-val" style="color:#27ae60;font-weight:500">Within 2 hours</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="f-left">MANVITH VAVILALA</span>
+  <span class="f-right">Content Writer · Copywriter · UI/UX Designer · AI Creator · Hyderabad, India · 2026</span>
+</footer>
+
+<script>
+// CURSOR
+const cur = document.getElementById('cur');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a,button,.srv2,.samp2-head,.c-val').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('big'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+});
+
+// TICKER
+const words = ['Content Writing','Blog Posts','Copywriting','Email Sequences','Landing Pages','Social Media','Product Descriptions','AI Thumbnails','AI Graphic Design','UI / UX Design','SEO Content','Content Strategy'];
+const t = document.getElementById('ticker');
+let h='';
+for(let i=0;i<3;i++) words.forEach(w => h+=`<div class="ticker-item">${w}</div>`);
+t.innerHTML=h;
+
+// SAMPLES
+const samples=[
+  {t:'Content Writing',ti:'5 Morning Habits That Will Transform Your Productivity',p:'Research shows your first 60 minutes shapes the rest of your day. Here are habits top performers never skip...',b:`Do you wake up feeling overwhelmed before the day even starts? You're not alone. Studies show that how you spend your first 60 minutes determines your energy, focus, and output for the entire day.
+
+Here are 5 simple morning habits that top performers swear by:
+
+1. Wake up without your phone. Resist checking emails or social media for the first 30 minutes. Your brain is in its most creative state right after waking — don't waste it on notifications.
+
+2. Drink a glass of water immediately. Overnight, your body loses fluids. Rehydrating first thing boosts your metabolism and brain function by up to 14%.
+
+3. Write 3 goals for the day. Not a long to-do list — just 3 things. This gives your brain a clear target and reduces decision fatigue.
+
+4. Move your body for 10 minutes. A short walk, stretching, or yoga gets blood flowing to your brain and reduces cortisol (the stress hormone).
+
+5. Read for 15 minutes. Successful people like Bill Gates and Warren Buffett read every morning. Even 15 minutes a day adds up to 20 books a year.
+
+Start with just one habit this week. Small changes lead to big results.`},
+  {t:'Blog Post',ti:'Best Free AI Tools for Students in 2026',p:'Students worldwide are now using free AI tools to study smarter and save hours every week...',b:`Artificial intelligence is no longer just for big companies. Students worldwide are using free AI tools to study smarter, write better essays, and save hours of research time every week.
+
+Here are the best free AI tools for students in 2026:
+
+1. ChatGPT (Free Plan) — Explain complex topics simply, brainstorm essay ideas, and create study summaries. It's like a personal tutor available 24/7.
+
+2. Grammarly — Fix grammar, improve sentence structure, and make writing clearer instantly. The free version catches most mistakes.
+
+3. Canva AI — Create stunning presentations and project posters in minutes. No design experience needed.
+
+4. Bing Image Creator — Generate custom images for projects for free. No sign-up required.
+
+5. Notion AI — Organize notes, create study plans, and summarize long academic texts instantly.
+
+6. Quillbot — Paraphrase and summarize long academic papers to understand them faster.
+
+Start with one tool this week. Small changes, big results.`},
+  {t:'Landing Page Copy',ti:'AI Course Sales Page — High-Converting Copy',p:'A persuasive sales page for a beginner AI productivity course targeting professionals...',b:`Stop wasting hours on tasks AI can do in seconds.
+
+Introducing: AI Made Simple — The Beginner's Course to Working Smarter
+
+In just 5 days, you'll learn to:
+✓ Write emails, reports, and content in minutes using ChatGPT
+✓ Design professional graphics with Canva AI — no design skills needed
+✓ Automate repetitive tasks so you can focus on what matters
+✓ Save 3+ hours every single day
+
+"I went from struggling with content to delivering 10 articles a week. This course changed my freelance career." — Priya S., Hyderabad
+
+Join 12,000+ students already working smarter.
+
+[Enroll Now for Just $27 — Limited Spots Available]
+
+30-day money-back guarantee. No questions asked.`},
+  {t:'Email Sequence',ti:'Welcome Email — SaaS Onboarding Flow',p:'A warm, action-driving welcome email that sets the tone for a new SaaS user relationship...',b:`Subject: Welcome! Here's your first step 👋
+
+Hi [First Name],
+
+Welcome to [Product Name]! You just made a smart decision.
+
+Over the next 7 days, we'll help you save 5+ hours a week on content creation.
+
+But first — here's the ONE thing to do right now:
+
+→ Complete your profile setup (it takes 2 minutes)
+[Set Up My Profile — Button]
+
+This unlocks all your features and personalizes your experience.
+
+What's coming this week:
+• Day 1: Your quick-start guide (arriving tomorrow)
+• Day 3: Our most popular feature — explained simply
+• Day 7: Tips from our top users who get the best results
+
+Questions? Just reply to this email. I read every message.
+
+Talk soon,
+[Founder Name]
+
+P.S. Join our community of 10,000+ users for daily tips → [Link]`},
+  {t:'Cold Email Pitch',ti:'Freelance Writer Outreach — Proven Template',p:'A cold pitch email that gets responses from business owners and blog editors worldwide...',b:`Subject: 3 blog ideas for [Company Name] — quick question
+
+Hi [Name],
+
+I came across [Company Name] while researching [their niche] and noticed your blog hasn't been updated in a while.
+
+I'm a freelance content writer specializing in [their niche], and I have 3 article ideas that could bring you consistent organic traffic:
+
+1. "How to [solve your audience's biggest problem]"
+2. "[Number] Tips That Actually Work in 2026"
+3. "Why [Common Misconception in Their Industry] Is Wrong"
+
+These are the types of articles that rank on Google and bring in readers already looking for what you offer.
+
+Would you be open to a quick chat this week?
+
+Best,
+Manvith Vavilala
+[Portfolio Link] · Hyderabad, India`},
+  {t:'Product Description',ti:'Wireless Earbuds — eCommerce Listing',p:'Benefit-led product copy that highlights features and drives add-to-cart clicks...',b:`Hear every beat. Miss nothing.
+
+XSound Pro Wireless Earbuds — Studio-quality sound. All-day comfort. Zero wires.
+
+The XSound Pro earbuds were designed for people who refuse to compromise. Whether you're crushing a workout, taking an important call, or disappearing into your favorite playlist — these earbuds deliver.
+
+What you get:
+• Deep, rich bass without distortion
+• Crystal-clear calls with active noise-cancelling mic
+• 32-hour total battery life (8hr earbuds + 24hr case)
+• IPX5 waterproof — sweat and rain proof
+• Instant pairing with any Bluetooth device
+
+Color options: Midnight Black | Pearl White | Ocean Blue
+
+[Add to Cart — Free Shipping Over $30]
+30-day free returns. 1-year warranty included.`},
+  {t:'Social Media',ti:'Instagram Caption — Motivational Brand',p:'A viral-style caption engineered for saves, shares, and follower growth...',b:`Nobody sees the 6am alarms.
+The cold showers.
+The days you wanted to quit but didn't.
+
+They only see the results.
+
+Here's the truth about success nobody posts about:
+
+→ It's not one big breakthrough
+→ It's 1,000 small decisions to keep going
+→ It's showing up when you don't feel like it
+→ It's trusting the process even without proof
+
+Your consistency is your superpower.
+
+The person you'll be in 12 months is built by what you do TODAY.
+
+Save this for the days you need it. 🔖
+
+——
+What habit are you building right now? Drop it below 👇
+
+#motivation #mindset #success #consistency #growth`},
+  {t:'UI / UX Design',ti:'Mobile App UI — Food Delivery App Screen Design',p:'A sample UI/UX design project — clean, user-friendly mobile screens for a food delivery app...',b:`Project: Food Delivery App — UI/UX Design Sample
+
+Overview:
+Designed 4 key screens for a food delivery mobile app using AI-assisted design tools. The goal was to create a clean, intuitive user experience that guides the user from browsing to checkout in under 3 taps.
+
+Screens Designed:
+1. Home Screen — personalized food categories, featured restaurants, search bar, and quick reorder section. Clean card layout with bold food imagery.
+
+2. Restaurant Menu Screen — sticky header with restaurant info, tabbed menu categories, item cards with price + add button, floating cart summary at bottom.
+
+3. Cart & Checkout Screen — order summary, delivery address field, payment method selector, promo code input, and clear "Place Order" CTA button.
+
+4. Order Tracking Screen — real-time map view, step-by-step delivery progress bar, driver info card, and estimated delivery time.
+
+Design Decisions:
+• Used high-contrast colors (deep navy + warm orange) for energy and trust
+• Kept font sizes large for easy mobile reading
+• Reduced steps to checkout from 6 to 3 — improving UX flow
+• Added empty state illustrations for a polished feel
+
+Tools Used:
+• Canva AI — initial layout mockups
+• Figma (basic) — screen structure and component alignment
+• ChatGPT — UX copy and microcopy for buttons and labels
+• Leonardo AI — custom food imagery for cards
+
+Result: Clean, modern UI that a developer could implement directly. Delivered in 48 hours.`},
+];
+
+
+const list=document.getElementById('samples-list');
+samples.forEach((s,i)=>{
+  const el=document.createElement('div');
+  el.className='samp2';
+  el.innerHTML=`
+    <div class="samp2-head" onclick="toggle(this.parentElement)">
+      <div class="samp2-idx">${String(i+1).padStart(2,'0')}</div>
+      <div class="samp2-mid">
+        <div class="samp2-type">${s.t}</div>
+        <div class="samp2-title">${s.ti}</div>
+        <div class="samp2-prev">${s.p}</div>
+      </div>
+      <div class="samp2-toggle">+</div>
+    </div>
+    <div class="samp2-body">
+      <div class="samp2-text">${s.b}</div>
+      <button class="copy-btn2" onclick="cp(this,'${encodeURIComponent(s.ti+'\n\n'+s.b)}')">Copy sample</button>
+    </div>`;
+  list.appendChild(el);
+});
+
+function toggle(el){el.classList.toggle('open')}
+function cp(btn,enc){
+  navigator.clipboard.writeText(decodeURIComponent(enc)).then(()=>{
+    btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy sample',2000);
+  });
+}
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}
+}),{threshold:0.08});
+document.querySelectorAll('.reveal2').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
